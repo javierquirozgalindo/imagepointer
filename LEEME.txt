@@ -1,0 +1,121 @@
+ANOTADOR DE IMÁGENES / IMAGE ANNOTATOR — ENTREGA V7
+==================================================
+Versión de la aplicación: 1.0.0
+Devbros Designer Software — sin fines de lucro
+
+Aplicación local: no requiere frameworks, paquetes de instalación ni servicios
+externos. Las imágenes se procesan exclusivamente en el navegador.
+
+ESPAÑOL
+-------
+EJECUCIÓN DIRECTA: extrae el ZIP y abre index.html. Las funciones principales
+funcionan sin servidor. La persistencia en file:// depende del navegador.
+No es posible instalar una PWA desde file://.
+
+PWA: abre una terminal en la carpeta anotador-imagenes-v7 y ejecuta:
+  Windows:      py -m http.server 8000 --bind 127.0.0.1
+  macOS/Linux:  python3 -m http.server 8000 --bind 127.0.0.1
+Abre http://localhost:8000 en el mismo dispositivo. Instala desde el navegador.
+Tras la primera carga, el Service Worker guarda los recursos para uso offline.
+Para instalar en un teléfono desde otro equipo, sirve la aplicación por HTTPS
+en una dirección accesible al móvil; localhost se refiere al propio dispositivo.
+Usa otro puerto (p. ej. 8006) si deseas mantener V1–V6 como PWA independientes.
+Si hay una actualización, exporta tu trabajo y cierra todas las ventanas de
+la aplicación. La próxima apertura utilizará la nueva versión.
+
+NAVEGACIÓN
+- Herramienta Mano (H): arrastra para desplazar la imagen.
+- Escritorio: rueda del ratón para zoom alrededor del cursor; espacio + arrastre
+  para desplazar temporalmente sin cambiar de herramienta; también botón central.
+- Pantalla táctil: pellizca con dos dedos para zoom; desplaza ambos dedos juntos
+  para mover. La aparición de un segundo dedo cancela el dibujo provisional.
+  Mientras permanezca un dedo tras el pellizco, sólo se desplazará la imagen.
+- Los botones + / − permiten cambiar el zoom. Pulsa el porcentaje para pasar
+  a tamaño real (100% = un píxel de imagen por píxel CSS). Ajustar retorna al
+  encuadre completo, sin deformarla. En escritorio: +, − y 0.
+- Zoom y desplazamiento no modifican la imagen ni las coordenadas originales.
+  El grosor, fuente y espaciado se convierten respecto al encuadre de carga
+  de la imagen, de forma que ampliar no reduce el tamaño de nuevas anotaciones.
+- En pantallas pequeñas, archivos y preferencias generales arriba, herramientas
+  abajo y propiedades de dibujo en un panel inferior que puedes cerrar.
+- Tema e idioma están junto a Acerca de. Pulsa sus iconos para desplegar
+  un menú; se aplica la opción al elegirla, y el menú se cierra al pulsar
+  fuera o presionar Escape.
+
+ANOTACIONES
+- Con Recta o Curva, pasa el ratón sobre una etiqueta existente (con o sin
+  flechas): el mismo contorno azul discontinuo indica que puedes iniciar una
+  flecha desde ella. Arrastra hacia la punta. No se añade otra etiqueta ni se
+  solicita un valor. El resaltado desaparece al salir y no se exporta.
+- Recta (R), Curva (C), Anotación independiente (A). Crea desde la punta hacia
+  el contenedor o desde un contenedor existente hacia la punta.
+- Elige número o texto (una o varias líneas; Enter crea un salto de línea). El número se incrementa automáticamente,
+  independientemente de los textos. El último texto se precarga seleccionado.
+- Forma automática: círculo para número, cápsula para texto. También puedes
+  elegir círculo, cápsula, rectángulo redondeado o rectángulo.
+- Números y textos se centran respecto a los límites reales de la tinta en
+  ambos ejes, incluida la exportación y la vista previa.
+- Las flechas comparten estilo y contenedor. Deshacer retira la última acción,
+  conservando un contenedor independiente mientras no se deshaga su creación.
+- Edita color ARGB, opacidad, grosores, tamaño, fuente, espaciado y suavizado de
+  curvas desde Propiedades. Se conserva el fondo transparente.
+- Guardar preferencias: tema, idioma, estilo y tipo de anotación.
+- Idioma Automático usa el primer idioma compatible del navegador (es/en);
+  si ninguno coincide, usa inglés. Puedes elegir Español o English manualmente
+  sin recargar ni perder anotaciones. Los textos que introduzcas no se traducen.
+- Ctrl/Cmd + Z: deshacer; Ctrl/Cmd + O: abrir; Escape: cancelar gesto/cerrar panel.
+
+IMÁGENES
+- Arrastra una imagen o elige Abrir (también funciona en móviles).
+- Reemplazar pide confirmación, incluso con anotación pendiente. Cancelar
+  conserva el trabajo; aceptar reinicia anotaciones, número, texto y encuadre.
+- Un archivo idéntico byte por byte no se vuelve a cargar.
+- Exportar descarga PNG, JPEG o WebP estático (formato y dimensiones
+  decodificadas originales). JPEG/WebP se recomprimen; no se garantizan EXIF/ICC.
+  La orientación EXIF puede alterar el ancho/alto decodificados.
+- Los contenedores demasiado grandes para la imagen se rechazan; los que se
+  sitúen junto al borde pueden quedar parcialmente cortados en la exportación.
+- Las imágenes y anotaciones no se guardan como proyectos al cerrar/recargar.
+  Exporta antes de salir. El límite de tamaño depende de la memoria del navegador.
+
+PERSONALIZACIÓN
+- config.js: nombre, versión, revisión de caché, autor y enlace de contacto.
+- i18n.js: traducciones de la interfaz (es/en), incluido el mensaje de Acerca
+  de con el marcador {author}.
+- manifest.json: nombre de instalación, rutas relativas e iconos PWA. Si cambias
+  el nombre en config.js, actualiza también name/short_name del manifiesto.
+- README.md: instrucciones bilingües para publicar en GitHub Pages.
+- icons/app/: dos iconos de instalación PWA, 192 y 512 píxeles.
+- icons/ui/: SVG individuales de los botones. Sustituye un archivo por otro
+  con el mismo nombre. Se recomienda viewBox="0 0 24 24", fondo transparente
+  e icono monocromático oscuro. En HTTP/HTTPS se colorean por máscara CSS;
+  en file:// se usa IMG con filtro para modo oscuro.
+- Al recargar con el servidor accesible, la PWA actualiza los SVG de interfaz.
+  Offline se mantiene la última copia en caché.
+
+ENGLISH
+-------
+Open index.html directly after extraction, or run a local HTTP server on
+port 8000 (commands above) and open http://localhost:8000 to install the PWA.
+On a phone, use HTTPS hosted at an accessible address, not the other computer's
+localhost. The first complete load enables offline access.
+
+Draw straight/freehand arrows, add standalone numeric or multiline text
+labels, or attach new arrows in either direction. Hover over an existing label
+with the Straight or Curve tool to see a dashed blue outline indicating that
+you can start an arrow from it. This outline is not exported. Existing labels retain
+their styles. Use the Hand tool, space + drag, mouse wheel, and two-finger
+pinch/pan to navigate. Fit returns to the full image; the zoom percentage
+button returns to 100% (actual CSS-pixel size). Navigation does not affect
+export coordinates. Numbers and text are centered using their actual glyph
+bounds. Theme and language are in popovers next to About (top bar on mobile).
+Select a system/light/dark theme or automatic/manual Spanish/English language. Select files via Open or
+drag-and-drop where supported, and confirm before replacing an image.
+Export before closing; only settings, not the image or labels, persist.
+Static PNG/JPEG/WebP are supported; JPEG/WebP are recompressed, metadata may not
+be preserved. EXIF orientation affects decoded image dimensions.
+
+Edit config.js for application metadata and i18n.js for translations.
+Replace any SVG in icons/ui/ using its existing filename. icons/app/ contains
+the installation icons. The interface SVGs use CSS masks with an image fallback
+for file://. Reload while the server is available to update the PWA icon cache.

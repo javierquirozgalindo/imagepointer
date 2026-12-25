@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="description" content="Anota imágenes con números, texto multilínea y flechas rectas o curvas, sin conexión.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/app/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/app/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Anotador de imágenes</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icons/app/icon-192.png" alt="" width="28" height="28"><span id="app-name">Anotador de imágenes</span></div>
+    <div class="file-info"><span id="image-info" data-i18n="Sin imagen cargada">Sin imagen cargada</span><span id="image-size"></span></div>
+    <button id="settings" class="icon-button" aria-label="Mostrar u ocultar propiedades" data-i18n-aria-label="Mostrar u ocultar propiedades" aria-controls="settings-panel" aria-expanded="true" title="Mostrar u ocultar propiedades" data-i18n-title="Mostrar u ocultar propiedades"><span class="swatch" id="current-swatch"></span><span class="ui-icon" style="--asset:url(icons/ui/settings.svg)" aria-hidden="true"><img src="icons/ui/settings.svg" alt="" draggable="false"></span></button>
+  </header>
+  <div class="editor">
+    <aside class="rail" aria-label="Archivos" data-i18n-aria-label="Archivos">
+      <button id="open" class="rail-button" aria-label="Abrir imagen" data-i18n-aria-label="Abrir imagen" title="Abrir imagen (Ctrl + O)" data-i18n-title="Abrir imagen (Ctrl + O)"><span class="ui-icon" style="--asset:url(icons/ui/open.svg)" aria-hidden="true"><img src="icons/ui/open.svg" alt="" draggable="false"></span><span data-i18n="Abrir">Abrir</span></button>
+      <button id="export" class="rail-button" aria-label="Exportar imagen" data-i18n-aria-label="Exportar imagen" title="Exportar imagen" data-i18n-title="Exportar imagen" disabled><span class="ui-icon" style="--asset:url(icons/ui/export.svg)" aria-hidden="true"><img src="icons/ui/export.svg" alt="" draggable="false"></span><span data-i18n="Exportar">Exportar</span></button>
+      <button id="theme-trigger" class="rail-button general-button general-start" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-menu" aria-label="Tema" data-i18n-aria-label="Tema" title="Tema" data-i18n-title="Tema"><span id="theme-icon" class="ui-icon" style="--asset:url(icons/ui/theme-system.svg)" aria-hidden="true"><img src="icons/ui/theme-system.svg" alt="" draggable="false"></span><span class="rail-label" data-i18n="Tema">Tema</span></button>
+      <button id="language-trigger" class="rail-button general-button " type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="language-menu" aria-label="Idioma" data-i18n-aria-label="Idioma" title="Idioma" data-i18n-title="Idioma"><span class="ui-icon" style="--asset:url(icons/ui/language.svg)" aria-hidden="true"><img src="icons/ui/language.svg" alt="" draggable="false"></span><span class="rail-label" data-i18n="Idioma">Idioma</span></button>
+      <button id="about" class="rail-button about-button" aria-label="Acerca de" data-i18n-aria-label="Acerca de" title="Acerca de" data-i18n-title="Acerca de"><span class="ui-icon" style="--asset:url(icons/ui/about.svg)" aria-hidden="true"><img src="icons/ui/about.svg" alt="" draggable="false"></span><span data-i18n="Acerca de">Acerca de</span></button>
+    </aside>
+    <main class="center" aria-label="Editor" data-i18n-aria-label="Editor">
+      <div id="workspace" aria-label="Área de trabajo" data-i18n-aria-label="Área de trabajo">
+        <div id="empty" class="empty"><button id="drop-open" class="drop-open"><span class="ui-icon" style="--asset:url(icons/ui/image.svg)" aria-hidden="true"><img src="icons/ui/image.svg" alt="" draggable="false"></span><strong data-i18n="Arrastra y suelta una imagen">Arrastra y suelta una imagen</strong><span data-i18n="o selecciona un archivo">o selecciona un archivo</span><small data-i18n="PNG, JPEG y WebP">PNG, JPEG y WebP</small></button></div>
+        <canvas id="canvas" tabindex="0" hidden aria-label="Imagen editable. Arrastra desde la punta hasta la anotación o desde una anotación existente hasta la punta." data-i18n-aria-label="Imagen editable. Arrastra desde la punta hasta la anotación o desde una anotación existente hasta la punta."></canvas>
+      </div>
+      <div class="dock-area">
+        <nav class="dock" aria-label="Herramientas de dibujo" data-i18n-aria-label="Herramientas de dibujo">
+          <button id="tool-hand" class="tool" aria-pressed="false" title="Desplazar (H)" data-i18n-title="Desplazar (H)" aria-label="Desplazar (H)" data-i18n-aria-label="Desplazar (H)"><span class="ui-icon" style="--asset:url(icons/ui/hand.svg)" aria-hidden="true"><img src="icons/ui/hand.svg" alt="" draggable="false"></span><span data-i18n="Mano">Mano</span></button>
+          <button id="tool-straight" class="tool" aria-pressed="true" title="Flecha recta (R)" data-i18n-title="Flecha recta (R)" aria-label="Flecha recta (R)" data-i18n-aria-label="Flecha recta (R)"><span class="ui-icon" style="--asset:url(icons/ui/arrow-straight.svg)" aria-hidden="true"><img src="icons/ui/arrow-straight.svg" alt="" draggable="false"></span><span data-i18n="Recta">Recta</span></button>
+          <button id="tool-curve" class="tool" aria-pressed="false" title="Flecha a mano alzada (C)" data-i18n-title="Flecha a mano alzada (C)" aria-label="Flecha a mano alzada (C)" data-i18n-aria-label="Flecha a mano alzada (C)"><span class="ui-icon" style="--asset:url(icons/ui/arrow-curve.svg)" aria-hidden="true"><img src="icons/ui/arrow-curve.svg" alt="" draggable="false"></span><span data-i18n="Curva">Curva</span></button>
+          <button id="tool-label" class="tool" aria-pressed="false" title="Anotación independiente (A)" data-i18n-title="Anotación independiente (A)" aria-label="Anotación independiente (A)" data-i18n-aria-label="Anotación independiente (A)"><span class="ui-icon" style="--asset:url(icons/ui/annotation.svg)" aria-hidden="true"><img src="icons/ui/annotation.svg" alt="" draggable="false"></span><span data-i18n="Anotación">Anotación</span></button>
+          <div class="dock-sep"></div>
+          <button id="undo" class="tool" title="Deshacer (Ctrl + Z)" data-i18n-title="Deshacer (Ctrl + Z)" disabled aria-label="Deshacer (Ctrl + Z)" data-i18n-aria-label="Deshacer (Ctrl + Z)"><span class="ui-icon" style="--asset:url(icons/ui/undo.svg)" aria-hidden="true"><img src="icons/ui/undo.svg" alt="" draggable="false"></span><span data-i18n="Deshacer">Deshacer</span></button>
+          <button id="clear" class="tool" title="Limpiar anotaciones" data-i18n-title="Limpiar anotaciones" disabled aria-label="Limpiar anotaciones" data-i18n-aria-label="Limpiar anotaciones"><span class="ui-icon" style="--asset:url(icons/ui/clear.svg)" aria-hidden="true"><img src="icons/ui/clear.svg" alt="" draggable="false"></span><span data-i18n="Limpiar">Limpiar</span></button>
+        </nav>
+        <nav class="zoom-controls" aria-label="Controles de zoom" data-i18n-aria-label="Controles de zoom">
+          <button id="zoom-out" class="zoom-button" aria-label="Alejar" data-i18n-aria-label="Alejar" title="Alejar" data-i18n-title="Alejar"><span class="ui-icon" style="--asset:url(icons/ui/zoom-out.svg)" aria-hidden="true"><img src="icons/ui/zoom-out.svg" alt="" draggable="false"></span></button>
+          <button id="zoom-actual" class="zoom-value" title="Tamaño real (100%)" data-i18n-title="Tamaño real (100%)" aria-label="Tamaño real (100%)" data-i18n-aria-label="Tamaño real (100%)">—</button>
+          <button id="zoom-in" class="zoom-button" aria-label="Acercar" data-i18n-aria-label="Acercar" title="Acercar" data-i18n-title="Acercar"><span class="ui-icon" style="--asset:url(icons/ui/zoom-in.svg)" aria-hidden="true"><img src="icons/ui/zoom-in.svg" alt="" draggable="false"></span></button>
+          <button id="zoom-fit" class="zoom-button" aria-label="Ajustar imagen" data-i18n-aria-label="Ajustar imagen" title="Ajustar imagen" data-i18n-title="Ajustar imagen"><span class="ui-icon" style="--asset:url(icons/ui/fit.svg)" aria-hidden="true"><img src="icons/ui/fit.svg" alt="" draggable="false"></span></button>
+        </nav>
+      </div>
+      <footer class="statusbar"><span class="hint" id="hint" data-i18n="Arrastra hacia una anotación o desde ella.">Arrastra hacia una anotación o desde ella.</span><span id="count" data-i18n="0 anotaciones · 0 flechas">0 anotaciones · 0 flechas</span></footer>
+    </main>
+    <aside id="settings-panel" aria-label="Propiedades" data-i18n-aria-label="Propiedades">
+      <div class="panel-heading"><h2 data-i18n="Propiedades">Propiedades</h2><button id="close-settings" class="icon-button" aria-label="Colapsar propiedades" data-i18n-aria-label="Colapsar propiedades" title="Colapsar propiedades" data-i18n-title="Colapsar propiedades"><span class="ui-icon" style="--asset:url(icons/ui/close-panel.svg)" aria-hidden="true"><img src="icons/ui/close-panel.svg" alt="" draggable="false"></span></button></div>
+      <div class="panel-content">
+        <canvas id="preview" width="300" height="112" aria-label="Vista previa del estilo" data-i18n-aria-label="Vista previa del estilo"></canvas>
+        <div class="field"><label for="color" data-i18n="Color">Color</label><div class="color-row"><input id="color" type="color" aria-label="Selector de color" data-i18n-aria-label="Selector de color"><input id="argb" type="text" maxlength="9" spellcheck="false" aria-label="Color ARGB" data-i18n-aria-label="Color ARGB" placeholder="#AARRGGBB"></div><small id="color-error" class="error" hidden data-i18n="Usa el formato #AARRGGBB.">Usa el formato #AARRGGBB.</small></div>
+        <div class="palette" id="palette" aria-label="Colores rápidos" data-i18n-aria-label="Colores rápidos"></div>
+        <div class="field"><label for="alpha"><span data-i18n="Opacidad">Opacidad</span> <output id="alpha-out"></output></label><input id="alpha" type="range" min="0" max="255" step="1"></div>
+        <div class="field"><label for="shape" data-i18n="Forma del contenedor">Forma del contenedor</label><select id="shape"><option value="auto" data-i18n="Automática (círculo / cápsula)">Automática (círculo / cápsula)</option><option value="circle" data-i18n="Círculo">Círculo</option><option value="capsule" data-i18n="Cápsula">Cápsula</option><option value="rounded" data-i18n="Rectángulo redondeado">Rectángulo redondeado</option><option value="rectangle" data-i18n="Rectángulo">Rectángulo</option></select></div>
+        <div id="numeric-fields"></div>
+        <div class="field" id="smooth-field" hidden><label for="smooth"><span data-i18n="Suavizado">Suavizado</span> <output id="smooth-out"></output></label><input id="smooth" type="range" min="0" max="100" step="1"><div class="range-labels"><span data-i18n="Fiel al trazo">Fiel al trazo</span><span data-i18n="Más suave">Más suave</span></div></div>
+        <p class="panel-note" data-i18n="Las flechas asociadas a una anotación existente heredan su estilo. El fondo del contenedor es transparente.">Las flechas asociadas a una anotación existente heredan su estilo. El fondo del contenedor es transparente.</p>
+        <button id="reset" class="reset" data-i18n="Restablecer estilo">Restablecer estilo</button>
+      </div>
+    </aside>
+  </div>
+  <div id="theme-menu" class="preference-menu" role="dialog" aria-labelledby="theme-menu-title" hidden>
+    <h2 id="theme-menu-title" data-i18n="Tema">Tema</h2>
+    <div role="radiogroup" aria-labelledby="theme-menu-title">
+      <label class="preference-option"><input id="theme-system" type="radio" name="theme-choice" value="system"><span class="ui-icon" style="--asset:url(icons/ui/theme-system.svg)" aria-hidden="true"><img src="icons/ui/theme-system.svg" alt="" draggable="false"></span><span data-i18n="Sistema">Sistema</span></label>
+      <label class="preference-option"><input id="theme-light" type="radio" name="theme-choice" value="light"><span class="ui-icon" style="--asset:url(icons/ui/theme-light.svg)" aria-hidden="true"><img src="icons/ui/theme-light.svg" alt="" draggable="false"></span><span data-i18n="Claro">Claro</span></label>
+      <label class="preference-option"><input id="theme-dark" type="radio" name="theme-choice" value="dark"><span class="ui-icon" style="--asset:url(icons/ui/theme-dark.svg)" aria-hidden="true"><img src="icons/ui/theme-dark.svg" alt="" draggable="false"></span><span data-i18n="Oscuro">Oscuro</span></label>
+    </div>
+  </div>
+  <div id="language-menu" class="preference-menu" role="dialog" aria-labelledby="language-menu-title" hidden>
+    <h2 id="language-menu-title" data-i18n="Idioma">Idioma</h2>
+    <div role="radiogroup" aria-labelledby="language-menu-title">
+      <label class="preference-option"><input id="language-auto" type="radio" name="language-choice" value="auto"><span data-i18n="Automático">Automático</span></label>
+      <label class="preference-option"><input id="language-es" type="radio" name="language-choice" value="es"><span data-i18n="Español">Español</span></label>
+      <label class="preference-option"><input id="language-en" type="radio" name="language-choice" value="en"><span data-i18n="English">English</span></label>
+    </div>
+  </div>
+  <div id="settings-backdrop" hidden></div>
+  <div id="drop-overlay" hidden><div><span class="ui-icon" style="--asset:url(icons/ui/drop.svg)" aria-hidden="true"><img src="icons/ui/drop.svg" alt="" draggable="false"></span><strong data-i18n="Soltar imagen aquí">Soltar imagen aquí</strong><small data-i18n="Si ya hay una imagen, se solicitará confirmación.">Si ya hay una imagen, se solicitará confirmación.</small></div></div>
+  <input id="file" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+  <dialog id="number-dialog">
+    <form id="number-form">
+      <h2 data-i18n="Nueva anotación">Nueva anotación</h2><p data-i18n="Elige el contenido del contenedor.">Elige el contenido del contenedor.</p>
+      <fieldset class="annotation-mode"><legend data-i18n="Tipo de anotación">Tipo de anotación</legend><label><input id="mode-number" type="radio" name="annotation-mode" value="number" checked> <span data-i18n="Número">Número</span></label><label><input id="mode-text" type="radio" name="annotation-mode" value="text"> <span data-i18n="Texto">Texto</span></label></fieldset>
+      <div id="number-field"><label for="number" data-i18n="Número">Número</label><input id="number" type="number" min="0" max="9007199254740990" step="1" required inputmode="numeric"></div>
+      <div id="text-field" hidden><label for="annotation-text" data-i18n="Texto">Texto</label><textarea id="annotation-text" rows="3" wrap="off" placeholder="Introduce un texto" data-i18n-placeholder="Introduce un texto" disabled></textarea></div>
+      <p id="number-error" class="error" hidden></p>
+      <p class="dialog-drop" hidden data-i18n="Suelta aquí la nueva imagen para reemplazarla.">Suelta aquí la nueva imagen para reemplazarla.</p>
+      <div class="dialog-actions"><button type="button" id="cancel-number" data-i18n="Cancelar">Cancelar</button><button type="submit" id="add-number" class="primary" data-i18n="Agregar">Agregar</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog">
+    <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="dialog-actions"><button value="cancel" autofocus data-i18n="Cancelar">Cancelar</button><button value="yes" id="confirm-yes" class="primary" data-i18n="Confirmar">Confirmar</button></div></form>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-name">
+    <form method="dialog" class="about-content">
+      <img src="icons/app/icon-192.png" alt="" width="64" height="64">
+      <h2 id="about-name"></h2><p id="about-version" class="about-version"></p>
+      <p id="about-message"></p>
+      <a id="about-contact" target="_blank" rel="noopener noreferrer" data-i18n="Contacto">Contacto</a>
+      <button class="primary" value="close" data-i18n="Cerrar">Cerrar</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="config.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="viewport.js" defer></script>
+  <script src="geometry.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
